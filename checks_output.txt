@@ -1,0 +1,42 @@
+1. Rows and suppliers
+   423 items (rows), 37 distinct suppliers j (paper: 423 items, 37 suppliers)
+2. G(i) values
+   counts: {31: 93, 32: 77, 33: 90, 34: 79, 35: 84}
+   chi-square vs equal frequencies: chi2 = 2.24, p = 0.69
+   min 31, max 35; planning horizon in sheet 's,T' is T = 30 days, so every item's G(i) exceeds it
+3. How much evidence one stream block is
+   423 values with 5 levels each = 982 bits; chance of a given 423-value pattern = 5^-423
+4. First three rows
+   rows i = 1-3: G(i) = [35, 35, 31], floor(31 + 5u) for draws 0-2 = [35, 35, 31]
+   all 423: 423 equal; the screen's block covered rows i = 4-423 (draws 3-422)
+5. Does G(i) depend on the product? Rows identical in every column except G(i) and beta(i)
+   31 groups of 2+ rows share j, c, p, h, delta, br, s, lc and alpha (66 rows)
+   within 28 of them G(i) differs; within 26 beta(i) differs
+   largest group: rows i = [210, 211, 218, 219], G(i) = [33, 32, 31, 32], beta(i) = [0.18, 0.16, 0.19, 0.19]
+6. G(i) against the other columns and against supplier
+   Spearman G(i) vs c(i)     : rho = +0.064, p = 0.19
+   Spearman G(i) vs p(i)     : rho = +0.054, p = 0.27
+   Spearman G(i) vs h(i)     : rho = +0.063, p = 0.20
+   Spearman G(i) vs delta(i) : rho = -0.042, p = 0.39
+   Spearman G(i) vs br(i)    : rho = +0.032, p = 0.51
+   Spearman G(i) vs s(i)     : rho = +0.038, p = 0.43
+   Spearman G(i) vs lc(i)    : rho = +0.037, p = 0.45
+   Spearman G(i) vs beta(i)  : rho = +0.052, p = 0.29
+   Spearman G(i) vs i        : rho = -0.037, p = 0.45
+   Kruskal-Wallis of G(i) across the 37 suppliers: H = 31.1, p = 0.70
+7. Other columns: exact relations (not generator output)
+   alpha (i) / c(i): min 1.100000000000, max 1.100000000000
+   beta(i): 36 distinct values, min 0.0, max 0.35, all on a 0.01 grid: True; 15 zeros
+8. Same stream, other columns: sliding correlation with RandomState(5489).random_sample, draws 0-200,000
+   c(i)      : strongest offset  98229, r = -0.216
+   p(i)      : strongest offset  92418, r = -0.215
+   h(i)      : strongest offset  98229, r = -0.217
+   delta(i)  : strongest offset 177774, r = -0.220
+   br(i)     : strongest offset  74135, r = -0.224
+   G(i)      : strongest offset      0, r = +0.980
+   beta(i)   : strongest offset  32645, r = +0.250
+   s(i)      : strongest offset 144932, r = +0.210
+   lc(i)     : strongest offset  63207, r = +0.216
+   alpha (i) : strongest offset  98229, r = -0.216
+   (|r| near 0.2-0.25 is the chance maximum over 200,000 offsets; a column built as an increasing function of
+    the draws at an offset would give r close to 1, as G(i) does at offset 0.)
