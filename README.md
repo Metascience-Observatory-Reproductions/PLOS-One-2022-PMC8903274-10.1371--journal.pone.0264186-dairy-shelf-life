@@ -14,6 +14,10 @@ Seyed Jafar Sajadi and Ali Ahmadi. "An integrated optimization model and metaheu
 [doi:10.1371/journal.pone.0264186](https://doi.org/10.1371/journal.pone.0264186) ·
 [Europe PMC](https://europepmc.org/article/PMC/PMC8903274).
 
+## Important
+
+Findings discussed in this README file are presented for informational purposes only. Nothing shown or expressed is intended to be an accusation of misconduct against any party, nor should be used in place of an independent investigation by responsible authorities. We believe the material included here is accurate; however, this material has not been independently verified, audited, or tested. We cannot and do not guarantee that it is error-free. Everything here is based on publicly available information, which may be incomplete or in error. Additional information, such as raw data or clarification by the authors, could affect the information presented and any concerns expressed. So far as we know, none of the authors involved in the production of this material have any financial conflicts of interest with the research or researchers discussed.
+
 ## Dataset
 
 The article's only supplementary data file is S1 Data (`pone.0264186.s001.xlsx`). Its sheet `i` has one row for each of 423 items and 13 columns: `j` (supplier), `i`, `k`, `c(i)`, `p(i)`, `h(i)`, `delta(i)`, `br(i)`, `G(i)`, `beta(i)`, `s(i)`, `lc(i)`, `alpha (i)`. `S1_sheet_i.csv` is that sheet, transcribed with the workbook's own headers and all 423 rows. The other sheets (`a(i,j)`, `dnorm(i,t)`, `j`, `s,T`, `w(i,k)`) hold the supplier-item incidence, daily demand, supplier costs, the shelf space and horizon, and the substitution matrix.
@@ -172,7 +176,3 @@ cd rngdetect_replay_kit && python replay.py && octave --no-gui --quiet replay.m
 ```
 
 **Funding stated** (Funding). "Unfunded studies Enter: The author(s) received no specific funding for this work."
-
-## Important
-
-Findings discussed in this README file are presented for informational purposes only. Nothing shown or expressed is intended to be an accusation of misconduct against any party, nor should be used in place of an independent investigation by responsible authorities. We believe the material included here is accurate; however, this material has not been independently verified, audited, or tested. We cannot and do not guarantee that it is error-free. Everything here is based on publicly available information, which may be incomplete or in error. Additional information, such as raw data or clarification by the authors, could affect the information presented and any concerns expressed. So far as we know, none of the authors involved in the production of this material have any financial conflicts of interest with the research or researchers discussed.
